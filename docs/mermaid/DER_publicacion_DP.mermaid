@@ -1,0 +1,67 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FBE3C0", "primaryBorderColor": "#B45309", "primaryTextColor": "#4A2D08", "lineColor": "#C2740E", "attributeBackgroundColorOdd": "#FDF3E3", "attributeBackgroundColorEven": "#FFFFFF", "background": "#FFFFFF", "fontSize": "14px"}}}%%
+%% DER - Productos de datos: Ventas, Clientes y Productos (capa de publicacion, Etapa 4)
+%% Generado automaticamente por S43_generate_der.py el 2026-07-01 20:26 (claves y relaciones logicas).
+erDiagram
+    DP01_VENTAS {
+        INT venta_sk PK
+        INT order_id
+        TEXT order_date
+        INT anio
+        INT trimestre
+        INT mes
+        TEXT nombre_mes
+        INT product_id FK
+        TEXT product_name
+        TEXT category_name
+        TEXT customer_id FK
+        TEXT cliente
+        TEXT cliente_ciudad
+        TEXT cliente_pais
+        TEXT cliente_segmento
+        TEXT empleado_nombre
+        TEXT transportista
+        TEXT ship_country
+        INT dias_entrega
+        INT unidades
+        REAL precio_unitario
+        REAL descuento
+        REAL monto_bruto
+        REAL monto_neto
+    }
+    DP02_CLIENTES {
+        TEXT customer_id PK
+        TEXT cliente
+        TEXT contacto
+        TEXT ciudad
+        TEXT cliente_pais
+        REAL score
+        TEXT segmento
+        REAL pais_pib
+        TEXT pais_capital
+        REAL pais_poblacion
+        TEXT cant_ordenes
+        TEXT total_unidades
+        TEXT total_comprado
+        TEXT ticket_promedio_linea
+        TEXT dias_entrega_promedio
+        TEXT primera_compra
+        TEXT ultima_compra
+    }
+    DP03_PRODUCTOS {
+        INT product_id PK
+        TEXT product_name
+        TEXT category_name
+        INT discontinued
+        REAL precio_actual
+        REAL precio_anterior
+        TEXT pct_cambio_precio
+        TEXT ventas_a_precio_nuevo
+        TEXT cant_ventas
+        TEXT total_unidades
+        TEXT ingresos
+        TEXT descuento_promedio
+        INTEGER ranking_ingresos
+    }
+
+    DP02_CLIENTES ||--o{ DP01_VENTAS : "customer_id"
+    DP03_PRODUCTOS ||--o{ DP01_VENTAS : "product_id"

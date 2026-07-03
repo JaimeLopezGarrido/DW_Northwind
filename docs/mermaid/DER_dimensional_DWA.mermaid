@@ -1,0 +1,92 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#CDEBDD", "primaryBorderColor": "#1E6B52", "primaryTextColor": "#0F3528", "lineColor": "#2E8B6F", "attributeBackgroundColorOdd": "#EDF7F1", "attributeBackgroundColorEven": "#FFFFFF", "background": "#FFFFFF", "fontSize": "14px"}}}%%
+%% DER - Modelo dimensional estrella (capa DWA_, Etapa 2)
+%% Generado automaticamente por S43_generate_der.py el 2026-07-01 20:26 a partir del esquema vivo.
+erDiagram
+    DWA_DIM_CLIENTE {
+        INTEGER cliente_sk PK
+        TEXT customer_id
+        TEXT company_name
+        TEXT contact_name
+        TEXT ciudad
+        TEXT region
+        TEXT cliente_pais
+        REAL score
+        TEXT segmento
+        REAL pais_pib
+        INTEGER vigente
+        TEXT fecha_desde
+        TEXT fecha_hasta
+    }
+    DWA_DIM_EMPLEADO {
+        INTEGER empleado_sk PK
+        INTEGER employee_id
+        TEXT empleado_nombre
+        TEXT titulo
+        TEXT ciudad
+        TEXT pais
+    }
+    DWA_DIM_GEOGRAFIA {
+        INTEGER geografia_sk PK
+        TEXT pais
+        TEXT capital
+        REAL poblacion
+    }
+    DWA_DIM_ORDEN {
+        INTEGER order_id PK
+        TEXT order_date
+        TEXT required_date
+        TEXT shipped_date
+        REAL freight
+        TEXT ship_city
+        TEXT ship_country
+        INTEGER dias_entrega
+    }
+    DWA_DIM_PRODUCTO {
+        INTEGER producto_sk PK
+        INTEGER product_id
+        TEXT product_name
+        INTEGER category_id
+        TEXT category_name
+        REAL precio_unitario
+        INTEGER discontinued
+        INTEGER vigente
+        TEXT fecha_desde
+        TEXT fecha_hasta
+    }
+    DWA_DIM_SHIPPER {
+        INTEGER shipper_sk PK
+        INTEGER shipper_id
+        TEXT company_name
+    }
+    DWA_DIM_TIEMPO {
+        INTEGER tiempo_id PK
+        TEXT fecha
+        INTEGER anio
+        INTEGER trimestre
+        INTEGER mes
+        TEXT nombre_mes
+        INTEGER dia
+    }
+    DWA_FACT_VENTAS {
+        INTEGER venta_sk PK
+        INTEGER tiempo_id FK
+        INTEGER cliente_sk FK
+        INTEGER producto_sk FK
+        INTEGER empleado_sk FK
+        INTEGER shipper_sk FK
+        INTEGER order_id FK
+        INTEGER product_id
+        INTEGER unidades
+        REAL precio_unitario
+        REAL descuento
+        REAL monto_bruto
+        REAL monto_neto
+    }
+
+    DWA_DIM_CLIENTE ||--o{ DWA_FACT_VENTAS : "cliente_sk"
+    DWA_DIM_EMPLEADO ||--o{ DWA_FACT_VENTAS : "empleado_sk"
+    DWA_DIM_GEOGRAFIA ||--o{ DWA_DIM_CLIENTE : "pais"
+    DWA_DIM_ORDEN ||--o{ DWA_FACT_VENTAS : "order_id"
+    DWA_DIM_PRODUCTO ||--o{ DWA_FACT_VENTAS : "producto_sk"
+    DWA_DIM_SHIPPER ||--o{ DWA_FACT_VENTAS : "shipper_sk"
+    DWA_DIM_TIEMPO ||--o{ DWA_FACT_VENTAS : "tiempo_id"

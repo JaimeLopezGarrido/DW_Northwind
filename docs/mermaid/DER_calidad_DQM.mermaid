@@ -1,0 +1,71 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#E2E8F0", "primaryBorderColor": "#475569", "primaryTextColor": "#1E293B", "lineColor": "#64748B", "attributeBackgroundColorOdd": "#F1F5F9", "attributeBackgroundColorEven": "#FFFFFF", "background": "#FFFFFF", "fontSize": "14px"}}}%%
+%% DER - Calidad del dato y trazabilidad (DQM, Etapa 4)
+%% Generado automaticamente por S43_generate_der.py el 2026-07-01 20:26 (claves y relaciones logicas).
+erDiagram
+    DQM_INVENTARIO_SCRIPTS {
+        TEXT script_id PK
+        TEXT etapa
+        TEXT nombre_archivo
+        TEXT descripcion
+        INTEGER orden
+    }
+    DQM_LOG_EJECUCION {
+        INTEGER log_id PK
+        TEXT script_id FK
+        TEXT fecha_inicio
+        TEXT fecha_fin
+        TEXT resultado
+        INTEGER filas_afectadas
+        TEXT mensaje
+    }
+    DQM_ALERTA {
+        INTEGER alerta_id PK
+        TEXT nivel
+        TEXT tabla
+        TEXT script_id FK
+        TEXT mensaje
+        TEXT fecha
+        INTEGER resuelta
+        TEXT resuelta_por
+        TEXT resolucion
+    }
+    DQM_DWA_CARGA {
+        INTEGER carga_id PK
+        INTEGER ingesta
+        TEXT tabla_dwa
+        INTEGER filas_origen
+        INTEGER filas_cargadas
+        REAL pct_carga
+        TEXT resultado
+        TEXT fecha
+        TEXT detalle
+    }
+    DQM_CONTROL_CAMPO {
+        INTEGER control_id PK
+        INTEGER ingesta
+        TEXT tabla
+        TEXT campo
+        TEXT tipo_control
+        INTEGER valores_evaluados
+        INTEGER valores_validos
+        REAL pct_calidad
+        REAL umbral_aceptacion
+        TEXT decision
+        TEXT fecha_control
+        TEXT detalle
+    }
+    DQM_PERFILADO {
+        INTEGER perfilado_id PK
+        INTEGER ingesta
+        TEXT tabla
+        TEXT campo
+        INTEGER total_filas
+        INTEGER nulos
+        INTEGER distintos
+        TEXT valor_min
+        TEXT valor_max
+        TEXT fecha_perfilado
+    }
+
+    DQM_INVENTARIO_SCRIPTS ||--o{ DQM_LOG_EJECUCION : "script_id"
+    DQM_INVENTARIO_SCRIPTS ||--o{ DQM_ALERTA : "script_id"

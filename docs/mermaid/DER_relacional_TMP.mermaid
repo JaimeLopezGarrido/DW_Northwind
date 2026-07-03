@@ -1,0 +1,84 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#CFE0F7", "primaryBorderColor": "#1F4E79", "primaryTextColor": "#13243B", "lineColor": "#2E5E9E", "attributeBackgroundColorOdd": "#EEF4FC", "attributeBackgroundColorEven": "#FFFFFF", "background": "#FFFFFF", "fontSize": "14px"}}}%%
+%% DER - Modelo relacional (capa TMP_ validada, Etapa 1)
+%% Generado automaticamente por S43_generate_der.py el 2026-07-01 20:26 a partir del esquema vivo.
+erDiagram
+    TMP_CATEGORIES {
+        INTEGER category_id PK
+        TEXT category_name
+        TEXT description
+    }
+    TMP_CUSTOMERS {
+        TEXT customer_id PK
+        TEXT company_name
+        TEXT contact_name
+        TEXT contact_title
+        TEXT city
+        TEXT region
+        TEXT postal_code
+        TEXT country
+        TEXT phone
+    }
+    TMP_EMPLOYEES {
+        INTEGER employee_id PK
+        TEXT last_name
+        TEXT first_name
+        TEXT title
+        TEXT title_of_courtesy
+        TEXT birth_date
+        TEXT hire_date
+        TEXT city
+        TEXT country
+        INTEGER reports_to FK
+    }
+    TMP_ORDERS {
+        INTEGER order_id PK
+        TEXT customer_id FK
+        INTEGER employee_id FK
+        TEXT order_date
+        TEXT required_date
+        TEXT shipped_date
+        INTEGER ship_via FK
+        REAL freight
+        TEXT ship_city
+        TEXT ship_country
+    }
+    TMP_ORDER_DETAILS {
+        INTEGER order_id PK,FK
+        INTEGER product_id PK,FK
+        REAL unit_price
+        INTEGER quantity
+        REAL discount
+    }
+    TMP_PRODUCTS {
+        INTEGER product_id PK
+        TEXT product_name
+        INTEGER supplier_id FK
+        INTEGER category_id FK
+        TEXT quantity_per_unit
+        REAL unit_price
+        INTEGER units_in_stock
+        INTEGER discontinued
+    }
+    TMP_SHIPPERS {
+        INTEGER shipper_id PK
+        TEXT company_name
+        TEXT phone
+    }
+    TMP_SUPPLIERS {
+        INTEGER supplier_id PK
+        TEXT company_name
+        TEXT contact_name
+        TEXT contact_title
+        TEXT city
+        TEXT country
+        TEXT phone
+    }
+
+    TMP_CATEGORIES ||--o{ TMP_PRODUCTS : "category_id"
+    TMP_CUSTOMERS ||--o{ TMP_ORDERS : "customer_id"
+    TMP_EMPLOYEES ||--o{ TMP_EMPLOYEES : "reports_to"
+    TMP_EMPLOYEES ||--o{ TMP_ORDERS : "employee_id"
+    TMP_ORDERS ||--o{ TMP_ORDER_DETAILS : "order_id"
+    TMP_PRODUCTS ||--o{ TMP_ORDER_DETAILS : "product_id"
+    TMP_SHIPPERS ||--o{ TMP_ORDERS : "ship_via"
+    TMP_SUPPLIERS ||--o{ TMP_PRODUCTS : "supplier_id"

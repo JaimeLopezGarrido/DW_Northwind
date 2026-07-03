@@ -1,0 +1,26 @@
+<svg width="100%" viewBox="0 0 680 450" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Linaje de datos de DP03_PRODUCTOS</title>
+<desc>Tablas del DWA que aportan columnas a DP03_PRODUCTOS, con el detalle de cada aporte.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="30" y="34" font-family="sans-serif" font-size="17" font-weight="600" fill="#4A2D08">Linaje de datos: DP03_PRODUCTOS</text>
+<text x="30" y="54" font-family="sans-serif" font-size="12" fill="#5F5E5A">De que tablas del DWA toma columnas este producto</text>
+<line x1="243" y1="112.5" x2="261" y2="235.0" stroke="#1F4E79" stroke-width="0.7" opacity="0.8" marker-end="url(#arrow)"/>
+<line x1="243" y1="213.5" x2="261" y2="235.0" stroke="#1E6B52" stroke-width="0.7" opacity="0.8" marker-end="url(#arrow)"/>
+<line x1="422" y1="97.5" x2="419" y2="235.0" stroke="#9E4423" stroke-width="0.7" opacity="0.8" marker-end="url(#arrow)"/>
+<rect x="18" y="70" width="225" height="85" rx="7" fill="#CFE0F7" stroke="#1F4E79" stroke-width="0.8"/><text x="30" y="91" font-family="sans-serif" font-size="13" font-weight="600" fill="#13243B">DWA_DIM_PRODUCTO</text><text x="30" y="108" font-family="sans-serif" font-size="11" fill="#13243B">product_id, product_name</text><text x="30" y="123" font-family="sans-serif" font-size="11" fill="#13243B">category_name, discontinued</text><text x="30" y="138" font-family="sans-serif" font-size="11" fill="#13243B">precio_actual</text>
+<rect x="18" y="171" width="225" height="85" rx="7" fill="#CDEBDD" stroke="#1E6B52" stroke-width="0.8"/><text x="30" y="192" font-family="sans-serif" font-size="13" font-weight="600" fill="#0F3528">DWA_FACT_VENTAS</text><text x="30" y="209" font-family="sans-serif" font-size="11" fill="#0F3528">cant_ventas, total_unidades, ingresos</text><text x="30" y="224" font-family="sans-serif" font-size="11" fill="#0F3528">descuento_promedio</text><text x="30" y="239" font-family="sans-serif" font-size="11" fill="#0F3528">ventas_a_precio_nuevo</text>
+<rect x="422" y="70" width="225" height="55" rx="7" fill="#F5D9CC" stroke="#9E4423" stroke-width="0.8"/><text x="434" y="91" font-family="sans-serif" font-size="13" font-weight="600" fill="#4A1B0C">DWM_PRODUCTO_HIST</text><text x="434" y="108" font-family="sans-serif" font-size="11" fill="#4A1B0C">precio_anterior, pct_cambio_precio</text>
+<rect x="265" y="200.0" width="150" height="70" rx="9" fill="#FBE3C0" stroke="#B45309" stroke-width="1.6"/>
+<text x="340.0" y="240.0" font-family="sans-serif" font-size="14" font-weight="700" fill="#4A2D08" text-anchor="middle">DP03_PRODUCTOS</text>
+<text x="340.0" y="286.0" font-family="sans-serif" font-size="10.5" fill="#5F5E5A" text-anchor="middle">1 fila por producto · rendimiento y precio</text>
+<text x="340.0" y="303.0" font-family="sans-serif" font-size="10" fill="#B45309" text-anchor="middle" font-style="italic">+ derivado: ranking_ingresos (calculado en el DP</text>
+<text x="340.0" y="315.0" font-family="sans-serif" font-size="10" fill="#B45309" text-anchor="middle" font-style="italic">ordenando por ingresos)</text>
+<rect x="30" y="414" width="13" height="13" rx="3" fill="#CDEBDD" stroke="#1E6B52" stroke-width="0.6"/>
+<text x="48" y="425" font-family="sans-serif" font-size="11" fill="#5F5E5A">hechos</text>
+<rect x="110" y="414" width="13" height="13" rx="3" fill="#CFE0F7" stroke="#1F4E79" stroke-width="0.6"/>
+<text x="128" y="425" font-family="sans-serif" font-size="11" fill="#5F5E5A">dimensiones</text>
+<rect x="218" y="414" width="13" height="13" rx="3" fill="#F5D9CC" stroke="#9E4423" stroke-width="0.6"/>
+<text x="236" y="425" font-family="sans-serif" font-size="11" fill="#5F5E5A">memoria</text>
+<rect x="300" y="414" width="13" height="13" rx="3" fill="#FBE3C0" stroke="#B45309" stroke-width="0.6"/>
+<text x="318" y="425" font-family="sans-serif" font-size="11" fill="#5F5E5A">producto de datos</text>
+</svg>
